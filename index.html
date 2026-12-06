@@ -113,7 +113,8 @@
     <button class="filter active" data-filter="all">Tümü</button>
     <button class="filter" data-filter="zeka">Zeka</button>
     <button class="filter" data-filter="hız">Hız</button>
-    <button class="filter" data-filter="hafıza">Hafıza</button>\n    <button class="filter" data-filter="aksiyon">Aksiyon</button>
+    <button class="filter" data-filter="hafıza">Hafıza</button>
+    <button class="filter" data-filter="aksiyon">Aksiyon</button>
   </div>
   <section class="games" id="games">
     <article class="game" data-name="neon bloklar" data-category="zeka"><div class="emoji">🧩</div><h3>Neon Bloklar</h3><p>Satırları tamamla, tahtada yer aç ve puanını yükselt.</p><button class="play" data-game="blocks">OYNA</button></article>
@@ -292,7 +293,6 @@ function startNeonCity(){
   const lineMat=new THREE.MeshStandardMaterial({color:0xd8d9cb,roughness:.8});
   const groundMat=new THREE.MeshStandardMaterial({color:0x263b36,roughness:1});
   const ground=new THREE.Mesh(new THREE.PlaneGeometry(600,600),groundMat);ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
-  // Grid-like road network and city blocks.
   for(let i=-4;i<=4;i++){
     const roadX=new THREE.Mesh(new THREE.PlaneGeometry(13,560),roadMat);roadX.rotation.x=-Math.PI/2;roadX.position.set(i*62,0,0);roadX.receiveShadow=true;scene.add(roadX);
     const roadZ=new THREE.Mesh(new THREE.PlaneGeometry(560,13),roadMat);roadZ.rotation.x=-Math.PI/2;roadZ.position.set(0,.005,i*62);roadZ.receiveShadow=true;scene.add(roadZ);
@@ -316,7 +316,6 @@ function startNeonCity(){
       }
     }
   }
-  // Decorative neon signs and street lamps.
   const neonColors=[0xff3cc7,0x3bcfff,0x9b65ff];
   for(let i=0;i<55;i++){
     const x=(Math.random()-.5)*480,z=(Math.random()-.5)*480;
@@ -325,7 +324,6 @@ function startNeonCity(){
     const lamp=new THREE.PointLight(neonColors[i%3],Math.random()*1.5+.6,18);
     lamp.position.set(x,5.8,z);scene.add(lamp);
   }
-  // Player car.
   const car=new THREE.Group();
   const bodyMat=new THREE.MeshStandardMaterial({color:0x8c36e8,metalness:.82,roughness:.24});
   const glassMat=new THREE.MeshStandardMaterial({color:0x15243a,metalness:.45,roughness:.16});
@@ -340,7 +338,6 @@ function startNeonCity(){
   const headMat=new THREE.MeshStandardMaterial({color:0xc9f5ff,emissive:0x75dfff,emissiveIntensity:2});
   for(const x of [-.78,.78]){const lamp=new THREE.Mesh(new THREE.BoxGeometry(.42,.18,.08),headMat);lamp.position.set(x,.83,2.15);car.add(lamp)}
   car.position.set(0,0,8);scene.add(car);
-  // Traffic cars moving on the nearby streets.
   const traffic=[];
   for(let i=0;i<9;i++){
     const g=new THREE.Group();
@@ -400,7 +397,6 @@ function startNeonCity(){
     const target=new THREE.Vector3(car.position.x-Math.sin(heading)*10,6.3,car.position.z-Math.cos(heading)*10);
     camera.position.lerp(target,.11);camera.lookAt(car.position.x,1.1,car.position.z+Math.cos(heading)*5);
     document.getElementById('speedHud').textContent='HIZ: '+Math.round(Math.abs(speed)*3.6)+' KM/H'+(drifting?' · DRIFT':'');
-    if(day&&now%60000<dt*1000){/* reserved for world clock */}
     renderer.render(scene,camera);
   }
   raf=requestAnimationFrame(animate);
@@ -412,7 +408,6 @@ function startNeonCity(){
   };
 }
 worldButton?.addEventListener('click',()=>{
-  // Reuse the site's existing modal and styling.
   document.getElementById('modalTitle').textContent='🏙️ NEON CITY 3D';
   worldDialog.classList.add('openworld-dialog');
   worldModal.classList.add('show');
