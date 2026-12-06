@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b1d">
+  <meta name="description" content="MYIG GAMES - Neon şehirde 3D sürüş ve mini oyunlar.">
+  <title>MYIG GAMES | Oyununu Seç</title>
+
+  <!-- Google AdSense kodu: Site incelemesi için -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7954773568135848"
+       crossorigin="anonymous"></script>
+
+  <style>
+    :root{--bg:#080a19;--panel:#11152d;--panel2:#171c3b;--text:#f5f6ff;--muted:#aab0d0;--purple:#9b5cff;--blue:#39b9ff;--line:#2a315e}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at 15% 0%,#22205b 0,transparent 32%),radial-gradient(circle at 95% 15%,#102c57 0,transparent 28%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+    button,input{font:inherit}
+    .wrap{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:5;background:#090b1ddd;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff16}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{font-size:23px;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,#c28aff,#55d5ff);-webkit-background-clip:text;color:transparent}
+    .navright{display:flex;gap:9px;align-items:center}
+    .btn{border:1px solid var(--line);background:#171b39;color:var(--text);padding:10px 14px;border-radius:12px;cursor:pointer;transition:.2s}
+    .btn:hover{border-color:var(--blue);transform:translateY(-1px);box-shadow:0 0 18px #39b9ff30}
+    .hero{padding:55px 0 28px;text-align:center}
+    .eyebrow{color:#70d5ff;text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:800}
+    h1{font-size:clamp(36px,7vw,66px);line-height:1.04;margin:12px 0;background:linear-gradient(90deg,#fff,#b78cff,#5ddaff);-webkit-background-clip:text;color:transparent}
+    .hero p{color:var(--muted);max-width:620px;margin:0 auto 22px}
+    .searchrow{display:flex;gap:10px;max-width:570px;margin:24px auto 0}
+    .searchrow input{flex:1;min-width:0;background:#10142c;border:1px solid var(--line);color:white;padding:13px 15px;border-radius:13px;outline:none}
+    .searchrow input:focus{border-color:var(--blue)}
+    .sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 15px}
+    h2{font-size:22px;margin:0}
+    .muted{color:var(--muted);font-size:13px}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+    .filter{padding:8px 13px;border-radius:99px;border:1px solid var(--line);background:#11152d;color:#cbd0ec;cursor:pointer}
+    .filter.active{background:linear-gradient(90deg,#6937bd,#126da5);border-color:transparent;color:white}
+    .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding-bottom:35px}
+    .game{background:linear-gradient(145deg,#171c3b,#101329);border:1px solid #ffffff14;border-radius:19px;padding:18px;min-height:190px;position:relative;overflow:hidden;transition:.25s}
+    .game:hover{transform:translateY(-5px);border-color:#8e68ff;box-shadow:0 12px 35px #0007,0 0 22px #8b5cff22}
+    .game:before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:#7652ff20;right:-35px;top:-40px;filter:blur(2px)}
+    .emoji{font-size:38px;margin-bottom:9px}
+    .game h3{margin:0 0 7px;font-size:18px}
+    .game p{color:var(--muted);font-size:13px;min-height:36px;margin:0 0 15px}
+    .play{width:100%;border:0;border-radius:11px;padding:10px;color:#fff;font-weight:800;cursor:pointer;background:linear-gradient(90deg,#8b4cff,#168fd4)}
+
+    .ad-placeholder{display:none}
+    .game.featured{border-color:#8e68ff;box-shadow:0 0 28px #8b5cff25}
+    .game.featured .emoji{filter:drop-shadow(0 0 12px #55d5ff)}
+    .openworld-dialog{width:min(1100px,100%);height:min(92vh,850px);max-height:92vh;display:flex;flex-direction:column}
+    .openworld-dialog .gamearea{flex:1;min-height:0;display:flex;flex-direction:column}
+    .world-shell{position:relative;flex:1;min-height:340px;overflow:hidden;border-radius:15px;background:#070b18;border:1px solid #39436f}
+    #worldCanvas{display:block;width:100%;height:100%;touch-action:none}
+    .world-hud{position:absolute;inset:10px 10px auto;display:flex;justify-content:space-between;gap:8px;pointer-events:none;flex-wrap:wrap}
+    .world-pill{background:#080d20d9;border:1px solid #ffffff2a;color:white;border-radius:10px;padding:7px 10px;font-size:12px;backdrop-filter:blur(8px)}
+    .world-controls{position:absolute;inset:auto 12px 12px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
+    .world-pad{display:flex;gap:8px;pointer-events:auto}
+    .world-control{width:54px;height:54px;border-radius:15px;border:1px solid #ffffff55;background:#101a39dd;color:#fff;font-size:22px;font-weight:900;touch-action:none;user-select:none}
+    .world-control.active{background:#713dbe}
+    .world-actions{display:flex;gap:8px;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end}
+    .world-actions .world-control{width:auto;padding:0 13px;font-size:13px}
+    .world-help{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px;padding-top:9px}
+    @media(max-width:560px){.openworld-dialog{padding:12px}.world-shell{min-height:390px}.world-control{width:48px;height:48px}.world-help{font-size:11px}}
+
+    .modal{position:fixed;inset:0;background:#030511dd;z-index:10;display:none;align-items:center;justify-content:center;padding:16px}
+    .modal.show{display:flex}
+    .dialog{width:min(620px,100%);max-height:88vh;overflow:auto;background:#111630;border:1px solid #454b83;border-radius:20px;padding:20px;box-shadow:0 20px 80px #000b}
+    .dialogtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .dialogtop h2{font-size:21px}
+    .close{font-size:23px;width:38px;height:38px;padding:0}
+    .gamearea{margin-top:16px;min-height:220px}
+    .primary{background:linear-gradient(90deg,#8b4cff,#168fd4);border:0}
+    .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:18px auto}
+    .tile{aspect-ratio:1;border:1px solid #4c5794;background:#202850;border-radius:12px;color:white;font-size:24px;font-weight:800;cursor:pointer}
+    .tile.done{background:#285c72}
+    .bigscore{text-align:center;font-size:40px;font-weight:900;color:#7ce0ff}
+    .tapzone{width:100%;height:170px;border-radius:18px;border:1px dashed #7184d2;background:#1b2450;color:white;font-size:23px;font-weight:800;cursor:pointer}
+    .memorygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:380px;margin:16px auto}
+    .memorygrid button{height:65px;border-radius:12px;border:1px solid #46538d;background:#202850;color:white;font-size:25px}
+    .settingsrow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff15;gap:12px}
+    footer{border-top:1px solid #ffffff16;padding:24px 0 35px;text-align:center;color:var(--muted);font-size:13px}
+    @media(max-width:560px){.nav{height:64px}.brand{font-size:19px}.nav .btn{padding:8px 10px}.hero{padding-top:40px}.searchrow{flex-direction:column}.sectionhead{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand" id="brand">MYIG GAMES</div>
+    <div class="navright">
+      <button class="btn" id="homeBtn">⌂ Ana sayfa</button>
+      <button class="btn" id="settingsBtn">⚙ Ayarlar</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="hero">
+    <div class="eyebrow">OYNA • KEŞFET • EĞLEN</div>
+    <h1>Oyun Dünyana Hoş Geldin</h1>
+    <p>MYIG GAMES'te kısa bir mola ver. Sevdiğin mini oyunu seç ve rekorunu geliştirmeye çalış!</p>
+    <div class="searchrow">
+      <input id="search" type="search" placeholder="Oyun ara..." aria-label="Oyun ara">
+      <button class="btn primary" id="searchBtn">Oyunları bul</button>
+    </div>
+  </section>
+
+  <div class="sectionhead">
+    <h2>🎮 Oyun koleksiyonu</h2>
+    <span class="muted" id="count">6 oyun</span>
+  </div>
+  <div class="filters" id="filters">
+    <button class="filter active" data-filter="all">Tümü</button>
+    <button class="filter" data-filter="zeka">Zeka</button>
+    <button class="filter" data-filter="hız">Hız</button>
+    <button class="filter" data-filter="hafıza">Hafıza</button>\n    <button class="filter" data-filter="aksiyon">Aksiyon</button>
+  </div>
+  <section class="games" id="games">
+    <article class="game" data-name="neon bloklar" data-category="zeka"><div class="emoji">🧩</div><h3>Neon Bloklar</h3><p>Satırları tamamla, tahtada yer aç ve puanını yükselt.</p><button class="play" data-game="blocks">OYNA</button></article>
+    <article class="game" data-name="neon refleks" data-category="hız"><div class="emoji">⚡</div><h3>Neon Refleks</h3><p>Yeşil ışığı bekle ve doğru anda dokun. Ne kadar hızlısın?</p><button class="play" data-game="reflex">OYNA</button></article>
+    <article class="game" data-name="hafıza eşleştirme" data-category="hafıza"><div class="emoji">🧠</div><h3>Hafıza Eşleştirme</h3><p>Aynı sembolleri bul ve tüm kartları eşleştir.</p><button class="play" data-game="memory">OYNA</button></article>
+    <article class="game" data-name="sayı birleştir" data-category="zeka"><div class="emoji">🔢</div><h3>Sayı Birleştir</h3><p>Aynı sayıları birleştirerek daha büyük sayılara ulaş.</p><button class="play" data-game="merge">OYNA</button></article>
+    <article class="game" data-name="renk dizisi" data-category="hafıza"><div class="emoji">🌈</div><h3>Renk Dizisi</h3><p>Gösterilen renk sırasını aklında tut ve tekrar et.</p><button class="play" data-game="colors">OYNA</button></article>
+    <article class="game featured" data-name="neon city 3d açık dünya araba sürüş" data-category="aksiyon"><div class="emoji">🏙️🚗</div><h3>NEON CITY 3D</h3><p>Neon şehirde özgürce sür, drift yap, trafiği keşfet. 3D tarayıcı prototipi.</p><button class="play" data-game="neoncity">ŞEHRİ KEŞFET</button></article>
+  </section>
+</main>
+
+<footer class="wrap">© <span id="year"></span> MYIG GAMES · İyi eğlenceler!</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="dialog">
+    <div class="dialogtop"><h2 id="modalTitle">Oyun</h2><button class="btn close" id="closeModal" aria-label="Kapat">×</button></div>
+    <div class="gamearea" id="gameArea"></div>
+  </div>
+</div>
+
+<div class="modal" id="settingsModal" role="dialog" aria-modal="true">
+  <div class="dialog">
+    <div class="dialogtop"><h2>⚙ Site ayarları</h2><button class="btn close" id="closeSettings">×</button></div>
+    <div class="settingsrow"><span>Animasyonları kullan</span><input type="checkbox" id="animations" checked></div>
+    <div class="settingsrow"><span>Ana başlık</span><input id="siteTitle" value="MYIG GAMES" maxlength="24" style="width:145px;background:#202850;color:white;border:1px solid #46538d;border-radius:8px;padding:7px"></div>
+    <p class="muted">Ayarlar bu tarayıcıda saklanır.</p>
+    <button class="btn primary" id="saveSettings">Ayarları kaydet</button>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const modal = $('#modal'), area = $('#gameArea');
+let currentFilter='all';
+$('#year').textContent=new Date().getFullYear();
+
+function filterGames(){
+  const q=$('#search').value.trim().toLocaleLowerCase('tr');
+  let n=0;
+  document.querySelectorAll('.game').forEach(card=>{
+    const okText=card.dataset.name.includes(q);
+    const okCat=currentFilter==='all'||card.dataset.category===currentFilter;
+    card.style.display=okText&&okCat?'':'none';
+    if(okText&&okCat)n++;
+  });
+  $('#count').textContent=n+' oyun';
+}
+$('#search').addEventListener('input',filterGames);
+$('#searchBtn').addEventListener('click',filterGames);
+$('#filters').addEventListener('click',e=>{
+  const b=e.target.closest('[data-filter]');if(!b)return;
+  currentFilter=b.dataset.filter;
+  document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));
+  filterGames();
+});
+function openGame(title,html){$('#modalTitle').textContent=title;area.innerHTML=html;modal.classList.add('show')}
+function closeGame(){modal.classList.remove('show');area.innerHTML=''}
+$('#closeModal').onclick=closeGame;
+modal.addEventListener('click',e=>{if(e.target===modal)closeGame()});
+$('#homeBtn').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+$('#settingsBtn').onclick=()=>$('#settingsModal').classList.add('show');
+$('#closeSettings').onclick=()=>$('#settingsModal').classList.remove('show');
+$('#saveSettings').onclick=()=>{
+  localStorage.setItem('myig-title',$('#siteTitle').value||'MYIG GAMES');
+  localStorage.setItem('myig-animations',$('#animations').checked?'1':'0');
+  $('#brand').textContent=localStorage.getItem('myig-title');
+  $('#settingsModal').classList.remove('show');
+};
+$('#brand').textContent=localStorage.getItem('myig-title')||'MYIG GAMES';
+$('#siteTitle').value=localStorage.getItem('myig-title')||'MYIG GAMES';
+$('#animations').checked=localStorage.getItem('myig-animations')!=='0';
+
+function startBlocks(){
+  let score=0, board=Array(64).fill(false);
+  function draw(){
+    area.innerHTML='<div class="muted" style="text-align:center">Puan: <b id="bs">'+score+'</b> · Dolu karelere dokunarak temizle</div><div class="tiles" id="blockGrid"></div><div style="text-align:center"><button class="btn primary" id="newBlocks">Yeniden başlat</button></div>';
+    const g=$('#blockGrid');
+    board.forEach((v,i)=>{const b=document.createElement('button');b.className='tile'+(v?' done':'');b.textContent=v?'✦':'';b.onclick=()=>{if(board[i]){board[i]=false;score+=5;$('#bs').textContent=score;b.classList.remove('done');b.textContent=''}};g.appendChild(b)});
+    $('#newBlocks').onclick=()=>{score=0;board=Array(64).fill(false);draw()};
+    const empty=board.map((v,i)=>!v?i:-1).filter(i=>i>=0);
+    for(let k=0;k<8&&empty.length;k++){const j=Math.floor(Math.random()*empty.length);board[empty.splice(j,1)[0]]=true}
+    [...g.children].forEach((b,i)=>{b.classList.toggle('done',board[i]);b.textContent=board[i]?'✦':''});
+  }
+  draw();
+}
+function startReflex(){
+  openGame('⚡ Neon Refleks','<p style="text-align:center;color:#aab0d0">Başlat düğmesine bas. Alan yeşile dönünce hemen dokun!</p><button class="tapzone" id="tap">BAŞLAT</button><div class="bigscore" id="result">—</div>');
+  let ready=false,start=0,timer=null;
+  $('#tap').onclick=()=>{
+    const b=$('#tap');
+    if(!ready&&b.dataset.waiting==='1'){clearTimeout(timer);b.dataset.waiting='';b.textContent='Erken bastın! Tekrar dene';return}
+    if(!ready){b.dataset.waiting='1';b.textContent='BEKLE...';timer=setTimeout(()=>{ready=true;start=performance.now();b.textContent='ŞİMDİ DOKUN!';b.style.background='#176b55'},900+Math.random()*2600)}
+    else{const ms=Math.round(performance.now()-start);ready=false;b.dataset.waiting='';b.style.background='';b.textContent='Tekrar dene';$('#result').textContent=ms+' ms'}
+  };
+}
+function startMemory(){
+  const icons=['🚀','🎮','💎','🌙','⚡','👾','🎯','⭐'];let deck=[...icons,...icons].sort(()=>Math.random()-.5),opened=[],matched=0,lock=false;
+  openGame('🧠 Hafıza Eşleştirme','<p class="muted" style="text-align:center">Eşleşen kartları bul!</p><div class="memorygrid" id="memoryGrid"></div><div class="bigscore" id="memScore">0 / 8</div>');
+  deck.forEach((v,i)=>{const b=document.createElement('button');b.textContent='?';b.onclick=()=>{if(lock||b.dataset.done||opened.includes(i))return;b.textContent=v;opened.push(i);if(opened.length===2){lock=true;const [a,c]=opened;if(deck[a]===deck[c]){[a,c].forEach(x=>{const el=$('#memoryGrid').children[x];el.dataset.done='1';el.style.background='#176b55'});matched++;$('#memScore').textContent=matched+' / 8';opened=[];lock=false}else setTimeout(()=>{[a,c].forEach(x=>$('#memoryGrid').children[x].textContent='?');opened=[];lock=false},700)}};$('#memoryGrid').appendChild(b)});
+}
+function startMerge(){
+  let nums=Array(16).fill(0);function spawn(){let e=nums.map((v,i)=>v===0?i:-1).filter(i=>i>=0);if(e.length)nums[e[Math.floor(Math.random()*e.length)]]=2}
+  function draw(){area.innerHTML='<p class="muted" style="text-align:center">Aynı sayılara dokunarak birleştir. (İki komşu eşit sayıyı seç.)</p><div class="tiles" id="mergeGrid"></div><div class="bigscore" id="mergeScore">'+Math.max(...nums)+'</div><button class="btn primary" id="mergeNew">Yeni oyun</button>';let first=-1;nums.forEach((v,i)=>{let b=document.createElement('button');b.className='tile';b.textContent=v||'';b.onclick=()=>{if(v===0)return;if(first<0){first=i;b.style.outline='2px solid #6de0ff'}else{let adj=Math.abs(first-i)===1||Math.abs(first-i)===4;if(adj&&nums[first]===nums[i]){nums[first]*=2;nums[i]=0;spawn();draw()}else{first=i;draw()}}};$('#mergeGrid').appendChild(b)});$('#mergeNew').onclick=()=>{nums=Array(16).fill(0);spawn();spawn();draw()}}
+  spawn();spawn();draw();
+}
+function startColors(){
+  let seq=[],input=[],round=0,playing=false;const colors=['🟣','🔵','🟢','🟡'];
+  openGame('🌈 Renk Dizisi','<p style="text-align:center;color:#aab0d0">Sırayı izle, sonra aynı sırayla renk düğmelerine bas.</p><div class="tiles" id="colorGrid"></div><div class="bigscore" id="round">Tur 0</div><div style="text-align:center"><button class="btn primary" id="colorStart">Başla</button></div>');
+  colors.forEach((c,i)=>{let b=document.createElement('button');b.className='tile';b.textContent=c;b.onclick=()=>{if(!playing)return;input.push(i);if(input[input.length-1]!==seq[input.length-1]){playing=false;$('#round').textContent='Bitti! Tur: '+round;return}if(input.length===seq.length){playing=false;round++;$('#round').textContent='Tur '+round+' ✓';setTimeout(next,600)}};$('#colorGrid').appendChild(b)});
+  function show(){playing=false;let i=0;const t=setInterval(()=>{const b=$('#colorGrid').children[seq[i]];b.style.transform='scale(1.12)';setTimeout(()=>b.style.transform='',250);i++;if(i>=seq.length){clearInterval(t);playing=true;input=[]}},550)}
+  function next(){seq.push(Math.floor(Math.random()*4));show()}
+  $('#colorStart').onclick=()=>{seq=[];round=0;$('#round').textContent='Tur 0';next()};
+}
+document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>{
+  const game=b.dataset.game;
+  if(game==='blocks'){openGame('🧩 Neon Bloklar','');startBlocks()}
+  if(game==='reflex')startReflex();
+  if(game==='memory')startMemory();
+  if(game==='merge')startMerge();
+  if(game==='colors')startColors();
+}));
+</script>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const worldButton=document.querySelector('[data-game="neoncity"]');
+const worldModal=document.getElementById('modal');
+const worldDialog=worldModal.querySelector('.dialog');
+const worldArea=document.getElementById('gameArea');
+let worldCleanup=null;
+
+function startNeonCity(){
+  document.getElementById('modalTitle').textContent='🏙️ NEON CITY 3D';
+  worldDialog.classList.add('openworld-dialog');
+  worldArea.innerHTML=`
+    <div class="world-shell" id="worldShell">
+      <canvas id="worldCanvas"></canvas>
+      <div class="world-hud">
+        <div class="world-pill" id="speedHud">HIZ: 0 KM/H</div>
+        <div class="world-pill" id="statusHud">NEON DISTRICT · GÜNDÜZ</div>
+      </div>
+      <div class="world-controls">
+        <div class="world-pad">
+          <button class="world-control" data-hold="left">◀</button>
+          <button class="world-control" data-hold="right">▶</button>
+        </div>
+        <div class="world-actions">
+          <button class="world-control" data-hold="brake">FREN</button>
+          <button class="world-control" data-hold="gas">GAZ</button>
+          <button class="world-control" data-hold="drift">DRİFT</button>
+          <button class="world-control" data-action="night">GECE</button>
+          <button class="world-control" data-action="rain">YAĞMUR</button>
+        </div>
+      </div>
+    </div>
+    <div class="world-help"><span>Bilgisayar: WASD / ok tuşları · Space: drift</span><span>Telefon: ekrandaki tuşları kullan · Sürüş: serbest keşif</span></div>`;
+  const canvas=document.getElementById('worldCanvas');
+  const shell=document.getElementById('worldShell');
+  const scene=new THREE.Scene();
+  scene.background=new THREE.Color(0x91b7d8);
+  scene.fog=new THREE.Fog(0x91b7d8,85,330);
+  const camera=new THREE.PerspectiveCamera(65,1,0.1,700);
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true, powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.15;
+  scene.add(new THREE.HemisphereLight(0xc8e5ff,0x283044,2.0));
+  const sun=new THREE.DirectionalLight(0xffe1b3,2.5);
+  sun.position.set(-70,110,55);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+  sun.shadow.camera.left=-100;sun.shadow.camera.right=100;sun.shadow.camera.top=100;sun.shadow.camera.bottom=-100;scene.add(sun);
+  const roadMat=new THREE.MeshStandardMaterial({color:0x242a38,roughness:.72});
+  const lineMat=new THREE.MeshStandardMaterial({color:0xd8d9cb,roughness:.8});
+  const groundMat=new THREE.MeshStandardMaterial({color:0x263b36,roughness:1});
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(600,600),groundMat);ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
+  // Grid-like road network and city blocks.
+  for(let i=-4;i<=4;i++){
+    const roadX=new THREE.Mesh(new THREE.PlaneGeometry(13,560),roadMat);roadX.rotation.x=-Math.PI/2;roadX.position.set(i*62,0,0);roadX.receiveShadow=true;scene.add(roadX);
+    const roadZ=new THREE.Mesh(new THREE.PlaneGeometry(560,13),roadMat);roadZ.rotation.x=-Math.PI/2;roadZ.position.set(0,.005,i*62);roadZ.receiveShadow=true;scene.add(roadZ);
+    for(let j=-8;j<=8;j++){
+      const dash1=new THREE.Mesh(new THREE.BoxGeometry(.22,.025,3),lineMat);dash1.position.set(i*62,.025,j*18);scene.add(dash1);
+      const dash2=new THREE.Mesh(new THREE.BoxGeometry(3,.025,.22),lineMat);dash2.position.set(j*18,.025,i*62);scene.add(dash2);
+    }
+  }
+  const buildingMats=[0x29395c,0x39405e,0x49375f,0x244c61,0x4c5268,0x27354a].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.72,metalness:.15}));
+  const windowMat=new THREE.MeshStandardMaterial({color:0x72cfff,emissive:0x1b6a9a,emissiveIntensity:.55,roughness:.3});
+  for(let x=-8;x<=8;x++)for(let z=-8;z<=8;z++){
+    if(Math.abs(x)%1===0&&Math.abs(z)%1===0&&Math.random()>.22){
+      const bx=x*31+(Math.random()-.5)*7,bz=z*31+(Math.random()-.5)*7;
+      if(Math.abs(bx%62)<9||Math.abs(bz%62)<9)continue;
+      const w=12+Math.random()*10,d=12+Math.random()*10,h=12+Math.random()*65;
+      const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),buildingMats[Math.floor(Math.random()*buildingMats.length)]);
+      b.position.set(bx,h/2,bz);b.castShadow=true;b.receiveShadow=true;scene.add(b);
+      if(Math.random()>.35){
+        const strip=new THREE.Mesh(new THREE.BoxGeometry(w+.08,.35,.12),windowMat);
+        strip.position.set(bx,h*.62,bz+d/2+.07);scene.add(strip);
+      }
+    }
+  }
+  // Decorative neon signs and street lamps.
+  const neonColors=[0xff3cc7,0x3bcfff,0x9b65ff];
+  for(let i=0;i<55;i++){
+    const x=(Math.random()-.5)*480,z=(Math.random()-.5)*480;
+    const pole=new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,6,7),new THREE.MeshStandardMaterial({color:0x34394b,metalness:.7}));
+    pole.position.set(x,3,z);scene.add(pole);
+    const lamp=new THREE.PointLight(neonColors[i%3],Math.random()*1.5+.6,18);
+    lamp.position.set(x,5.8,z);scene.add(lamp);
+  }
+  // Player car.
+  const car=new THREE.Group();
+  const bodyMat=new THREE.MeshStandardMaterial({color:0x8c36e8,metalness:.82,roughness:.24});
+  const glassMat=new THREE.MeshStandardMaterial({color:0x15243a,metalness:.45,roughness:.16});
+  const body=new THREE.Mesh(new THREE.BoxGeometry(2.25,.72,4.25),bodyMat);body.position.y=.78;body.castShadow=true;car.add(body);
+  const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.65,.72,2.05),glassMat);cabin.position.set(0,1.43,-.25);cabin.castShadow=true;car.add(cabin);
+  const wheelMat=new THREE.MeshStandardMaterial({color:0x11131a,roughness:.9});
+  const wheels=[];
+  for(const x of [-1.13,1.13])for(const z of [-1.35,1.35]){
+    const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.28,16),wheelMat);
+    wheel.rotation.z=Math.PI/2;wheel.position.set(x,.48,z);wheel.castShadow=true;car.add(wheel);wheels.push(wheel);
+  }
+  const headMat=new THREE.MeshStandardMaterial({color:0xc9f5ff,emissive:0x75dfff,emissiveIntensity:2});
+  for(const x of [-.78,.78]){const lamp=new THREE.Mesh(new THREE.BoxGeometry(.42,.18,.08),headMat);lamp.position.set(x,.83,2.15);car.add(lamp)}
+  car.position.set(0,0,8);scene.add(car);
+  // Traffic cars moving on the nearby streets.
+  const traffic=[];
+  for(let i=0;i<9;i++){
+    const g=new THREE.Group();
+    const m=new THREE.MeshStandardMaterial({color:[0x2bc4d9,0xe4a63b,0xe6e8ef,0x49a36c][i%4],metalness:.5,roughness:.35});
+    const base=new THREE.Mesh(new THREE.BoxGeometry(1.8,.65,3.4),m);base.position.y=.65;g.add(base);
+    const top=new THREE.Mesh(new THREE.BoxGeometry(1.4,.55,1.6),glassMat);top.position.set(0,1.18,-.15);g.add(top);
+    g.position.set((i%3-1)*62,0,-130+i*31);g.rotation.y=Math.PI;scene.add(g);traffic.push(g);
+  }
+  const keys={};const held={left:false,right:false,gas:false,brake:false,drift:false};
+  const keydown=e=>{keys[e.key.toLowerCase()]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault()};
+  const keyup=e=>keys[e.key.toLowerCase()]=false;
+  window.addEventListener('keydown',keydown,{passive:false});window.addEventListener('keyup',keyup);
+  shell.querySelectorAll('[data-hold]').forEach(btn=>{
+    const k=btn.dataset.hold;
+    const on=e=>{e.preventDefault();held[k]=true;btn.classList.add('active')};
+    const off=e=>{e.preventDefault();held[k]=false;btn.classList.remove('active')};
+    btn.addEventListener('pointerdown',on);btn.addEventListener('pointerup',off);btn.addEventListener('pointercancel',off);btn.addEventListener('pointerleave',off);
+  });
+  let speed=0,heading=0,day=true,last=performance.now(),raf=0;
+  let night=false,rainOn=false;
+  const rainCount=650;
+  const rainPositions=new Float32Array(rainCount*3);
+  for(let i=0;i<rainCount;i++){rainPositions[i*3]=(Math.random()-.5)*150;rainPositions[i*3+1]=Math.random()*55;rainPositions[i*3+2]=(Math.random()-.5)*150;}
+  const rainGeo=new THREE.BufferGeometry();rainGeo.setAttribute('position',new THREE.BufferAttribute(rainPositions,3));
+  const rain=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0x9ccfff,size:.13,transparent:true,opacity:.7}));rain.visible=false;scene.add(rain);
+  shell.querySelector('[data-action="night"]').addEventListener('click',()=>{
+    night=!night;
+    scene.background.set(night?0x080d25:0x91b7d8);scene.fog.color.set(night?0x080d25:0x91b7d8);
+    sun.intensity=night?.22:2.5;scene.children.filter(o=>o.isHemisphereLight).forEach(o=>o.intensity=night?.42:2.0);
+    window.document.getElementById('statusHud').textContent='NEON DISTRICT · '+(night?'GECE':'GÜNDÜZ')+(rainOn?' · YAĞMUR':'');
+  });
+  shell.querySelector('[data-action="rain"]').addEventListener('click',()=>{
+    rainOn=!rainOn;rain.visible=rainOn;
+    groundMat.roughness=rainOn?.24:1;roadMat.roughness=rainOn?.2:.72;
+    window.document.getElementById('statusHud').textContent='NEON DISTRICT · '+(night?'GECE':'GÜNDÜZ')+(rainOn?' · YAĞMUR':'');
+  });
+  function resize(){const w=shell.clientWidth,h=shell.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+  const ro=new ResizeObserver(resize);ro.observe(shell);resize();
+  function animate(now){
+    raf=requestAnimationFrame(animate);
+    const dt=Math.min((now-last)/1000,.04);last=now;
+    const gas=held.gas||keys.w||keys.arrowup,brake=held.brake||keys.s||keys.arrowdown;
+    const left=held.left||keys.a||keys.arrowleft,right=held.right||keys.d||keys.arrowright;
+    const drifting=held.drift||keys[' '];
+    if(gas)speed=Math.min(speed+27*dt,drifting?37:54);
+    else speed*=Math.pow(.985,dt*60);
+    if(brake)speed=Math.max(0,speed-48*dt);
+    const steer=(right?1:0)-(left?1:0);
+    heading+=steer*dt*(.8+Math.min(Math.abs(speed)/35,1.5))*(drifting?1.35:1)*(speed>=0?1:-1);
+    const grip=drifting?.72:1;
+    car.position.x+=Math.sin(heading)*speed*dt*grip;
+    car.position.z+=Math.cos(heading)*speed*dt*grip;
+    car.rotation.y=heading;
+    wheels.forEach(w=>w.rotation.x+=speed*dt*1.8);
+    traffic.forEach((t,i)=>{t.position.z+=dt*(10+i%3*2);if(t.position.z>150)t.position.z=-150});
+    if(rainOn){const p=rainGeo.attributes.position;for(let i=0;i<rainCount;i++){p.array[i*3+1]-=dt*48;if(p.array[i*3+1]<0){p.array[i*3+1]=48;p.array[i*3]=car.position.x+(Math.random()-.5)*150;p.array[i*3+2]=car.position.z+(Math.random()-.5)*150;}}p.needsUpdate=true;rain.position.set(car.position.x,0,car.position.z);}
+    const target=new THREE.Vector3(car.position.x-Math.sin(heading)*10,6.3,car.position.z-Math.cos(heading)*10);
+    camera.position.lerp(target,.11);camera.lookAt(car.position.x,1.1,car.position.z+Math.cos(heading)*5);
+    document.getElementById('speedHud').textContent='HIZ: '+Math.round(Math.abs(speed)*3.6)+' KM/H'+(drifting?' · DRIFT':'');
+    if(day&&now%60000<dt*1000){/* reserved for world clock */}
+    renderer.render(scene,camera);
+  }
+  raf=requestAnimationFrame(animate);
+  worldCleanup=()=>{
+    cancelAnimationFrame(raf);ro.disconnect();
+    window.removeEventListener('keydown',keydown);window.removeEventListener('keyup',keyup);
+    renderer.dispose();scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose())}});
+    worldDialog.classList.remove('openworld-dialog');
+  };
+}
+worldButton?.addEventListener('click',()=>{
+  // Reuse the site's existing modal and styling.
+  document.getElementById('modalTitle').textContent='🏙️ NEON CITY 3D';
+  worldDialog.classList.add('openworld-dialog');
+  worldModal.classList.add('show');
+  startNeonCity();
+});
+const oldClose=document.getElementById('closeModal');
+oldClose.addEventListener('click',()=>{if(worldCleanup){worldCleanup();worldCleanup=null}});
+worldModal.addEventListener('click',e=>{if(e.target===worldModal&&worldCleanup){worldCleanup();worldCleanup=null}});
+</script>
+
+</body>
+</html>
